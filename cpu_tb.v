@@ -46,7 +46,7 @@ module cpu_tb;
     always #5 clk = ~clk;
 
     initial begin
-        $dumpfile("cpu.vcd");
+        $dumpfile("out/cpu.vcd");
         $dumpvars(0, cpu_tb);
         #20 rst = 0;
         // wait for halt

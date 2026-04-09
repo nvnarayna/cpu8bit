@@ -88,7 +88,7 @@ def main():
         sys.exit(1)
 
     input_file = sys.argv[1]
-    output_file = "./program.hex"  # Output to parent directory
+    output_file = "./out/program.hex"  # Output to parent directory
 
     try:
         with open(input_file, 'r') as f, open(output_file, 'w') as out:
