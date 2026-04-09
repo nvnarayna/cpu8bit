@@ -1,0 +1,8 @@
+DB 3,5
+LDA 0
+JMP 7
+ADD
+OUT
+HLT
+LDB 1
+JMP 4

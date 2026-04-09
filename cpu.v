@@ -1,7 +1,13 @@
 module cpu (
     input        clk, rst,
     output reg [7:0] out_data,
-    output reg       out_valid
+    output reg       out_valid,
+    output reg       halted_out,
+    // Debug outputs
+    output [7:0] pc_out, ir_out,
+    output       state_out,
+    output [7:0] reg_a_out, reg_b_out,
+    output       zero_out, carry_out
 );
     // FSM states
     localparam FETCH   = 1'b0;
@@ -59,8 +65,10 @@ module cpu (
             pc <= 0; ir <= 0; state <= FETCH;
             halted <= 0; out_valid <= 0;
             zero_r <= 0; carry_r <= 0;
+            halted_out <= 0;
         end
-        else if (!halted) begin
+        else begin
+            halted_out <= halted;
             out_valid <= 0;
 
             case (state)
@@ -86,4 +94,13 @@ module cpu (
             endcase
         end
     end
+
+    // Debug outputs
+    assign pc_out = pc;
+    assign ir_out = ir;
+    assign state_out = state;
+    assign reg_a_out = reg_a;
+    assign reg_b_out = reg_b;
+    assign zero_out = zero_r;
+    assign carry_out = carry_r;
 endmodule
