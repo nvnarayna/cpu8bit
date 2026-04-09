@@ -1,8 +1,4 @@
-DB 3,5
-LDA 0
-JMP 7
-ADD
-OUT
+LDI 7
+LBI 7
+sub
 HLT
-LDB 1
-JMP 4
