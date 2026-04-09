@@ -1,22 +1,22 @@
+`include "isa.vh"
 module alu (
     input  [7:0] a, b,
-    input  [2:0] op,       // operation selector
+    input  [3:0] op,
     output reg [7:0] result,
-    output zero, carry_out
+    output reg       zero, carry
 );
-    reg carry;
+    reg [8:0] tmp;
     always @(*) begin
-        carry = 0;
+        tmp    = 9'b0;
+        result = a;
+        carry  = 0;
         case (op)
-            3'b000: {carry, result} = a + b;   // ADD
-            3'b001: {carry, result} = a - b;   // SUB
-            3'b010: result = a & b;             // AND
-            3'b011: result = a | b;             // OR
-            3'b100: result = a ^ b;             // XOR
-            3'b101: result = ~a;                // NOT
-            default: result = 8'b0;
+            `ADD: begin tmp = {1'b0,a} + {1'b0,b}; result = tmp[7:0]; carry = tmp[8]; end
+            `SUB: begin tmp = {1'b0,a} - {1'b0,b}; result = tmp[7:0]; carry = tmp[8]; end
+            `AND: result = a & b;
+            `OR:  result = a | b;
+            `CMP: begin tmp = {1'b0,a} - {1'b0,b}; carry = tmp[8]; end
         endcase
+        zero = (result == 8'b0);
     end
-    assign zero      = (result == 8'b0);
-    assign carry_out = carry;
 endmodule
