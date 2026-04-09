@@ -1,0 +1,28 @@
+// Test 4: Sum of first 3 even numbers using memory and loop
+LDI 0
+STA 0
+LDI 2
+STA 1
+LDI 3
+STA 2
+LDA 0
+LDB 1
+ADD
+STA 0
+LDA 1
+LBI 2
+ADD
+STA 1
+LDA 2
+LBI 1
+SUB
+STA 2
+LDA 2
+LBI 0
+CMP
+JZ 24
+JMP 6
+NOP
+LDA 0
+OUT
+HLT
